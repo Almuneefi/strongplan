@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.SPOFF="48be24810e"</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="i180.png"><link rel="icon" href="i192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Strong Plan"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4f3"><meta name="robots" content="noindex,nofollow"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.SPOFF="dbd5ad7808"</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="i180.png"><link rel="icon" href="i192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Strong Plan"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4f3"><meta name="robots" content="noindex,nofollow"></head><body>
 <title>Strong Plan</title>
 <style>@font-face{font-family:'DM Sans';src:url(dm.woff) format('woff');font-weight:100 1000;font-style:normal;font-display:swap}</style>
 <style>
@@ -1235,8 +1235,8 @@ html.lock:has(#sheet:not([hidden])) #toast{background:var(--tx);color:var(--bg)}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
-<script src="g19/g3d.js"></script>
-<script src="g19/moves.js"></script>
+<script src="g20/g3d.js"></script>
+<script src="g20/moves.js"></script>
 <script>
 (function(){
 "use strict";
@@ -3760,7 +3760,7 @@ Object.assign(ICONS,{
 /* ---------- the 3D stage ---------- */
 var G3OK=typeof G3!=="undefined"&&typeof G3X!=="undefined",G3S={},G3P=null;
 function g3Fail(){document.documentElement.classList.add("g3x")}
-function g3Start(){if(!G3OK){g3Fail();return}if(G3P)return;G3P=G3.load("g19/body.json").then(function(){g3Mount(document)}).catch(function(){G3P=null;g3Fail()})}
+function g3Start(){if(!G3OK){g3Fail();return}if(G3P)return;G3P=G3.load("g20/body.json").then(function(){g3Mount(document)}).catch(function(){G3P=null;g3Fail()})}
 function g3Rc(n){if(!G3OK)return null;if(n.indexOf("fight:")===0)return typeof fightRc==="function"?fightRc(n.slice(6)):null;if(n==="@map")return MAPRC;var o=exLib(n);return G3X.get(o?o.n:n,o?o.mv:"",o?o.eqd:"")||G3X.byKey("curl",{eq:"db"})}
 var MSX={"Shoulders":["Front Delts","Side Delts"],"Back":["Lats","Upper Back"],"Core":["Abs"],"Traps":["Upper Traps"]};
 function g3Act(n){if(n.indexOf("fight:")===0)return typeof fightAct==="function"?fightAct(n.slice(6)):null;if(n==="@map")return mapAct();
@@ -6425,7 +6425,7 @@ function cpOpen(L,o){closeSheet();cpKill();if(!L.length)return;awake24(1);CP={L:
  cpWake();talk23("Get ready");cpGo(0);CP.iv=setInterval(cpTick,100);cpRaf()}
 function cpView(){var c=$("#cpc");if(!c||!CP)return;CP.w=G3.view(c,rl23("st-"+(CP.o.k||"box")),{play:false,dpr:2.5,drag:true,look:my16(),act:LACT.idle||(LACT.idle=fightAct("idle"))});CP.w.name="cp"}
 /* the screen has to stay on while the phone stands there. The official way first; a silent, invisible clip for phones that refuse it */
-var AW24=null;function awake24(on){try{if(on){if(!AW24){AW24=document.createElement("video");AW24.setAttribute("playsinline","");AW24.setAttribute("aria-hidden","true");AW24.disableRemotePlayback=true;AW24.preload="auto";AW24.src="g19/awake.mp4";AW24.style.cssText="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1";AW24.addEventListener("timeupdate",function(){if(AW24.currentTime>10)AW24.currentTime=.2});document.body.appendChild(AW24)}var p=AW24.play();if(p&&p.catch)p.catch(function(){})}else if(AW24)AW24.pause()}catch(e){}}
+var AW24=null;function awake24(on){try{if(on){if(!AW24){AW24=document.createElement("video");AW24.setAttribute("playsinline","");AW24.setAttribute("aria-hidden","true");AW24.disableRemotePlayback=true;AW24.preload="auto";AW24.src="g20/awake.mp4";AW24.style.cssText="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1";AW24.addEventListener("timeupdate",function(){if(AW24.currentTime>10)AW24.currentTime=.2});document.body.appendChild(AW24)}var p=AW24.play();if(p&&p.catch)p.catch(function(){})}else if(AW24)AW24.pause()}catch(e){}}
 function cpWake(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){if(CP){CP.wl=w;awake24(0)}else w.release()}).catch(function(){})}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(CP&&!document.hidden){if(AW24&&!CP.wl)awake24(1);cpWake()}});
 function cpKill(){if(CP){clearInterval(CP.iv);CP.dead=1;awake24(0);try{CP.wl&&CP.wl.release()}catch(e){}if(CP.pd)CP.pd.forEach(function(x){x[0].pad=x[1]});if(CP.w)G3.stop(CP.w.c)}hush23();var e=$("#cp");if(e)e.remove();CP=null;document.documentElement.classList.remove("lock")}
@@ -6981,7 +6981,7 @@ Object.assign(ICONS,{plane34:'<path d="M20.500 3.500c-1-1-2.600-.8-3.600.2L13.50
 var OWN34=!!window.SPOFF,WM34={pn:0,pof:0,busy:"",pc:0,app:null,er:"",rd:0},RIM34={};
 if(OWN34)document.documentElement.classList.add("own34");
 /* ---------- in Claude: load what a later page would need, while there still is internet ---------- */
-function warm34(){try{if(G3OK&&!G3.ready&&!G3.failed)g3Start()}catch(e){}try{rcLoad()}catch(e){}try{fetch("g19/awake.mp4").then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)WM34.aw=URL.createObjectURL(b)}).catch(function(){})}catch(e){}}
+function warm34(){try{if(G3OK&&!G3.ready&&!G3.failed)g3Start()}catch(e){}try{rcLoad()}catch(e){}try{fetch("g20/awake.mp4").then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)WM34.aw=URL.createObjectURL(b)}).catch(function(){})}catch(e){}}
 setTimeout(warm34,3200);
 var aw34=awake24;awake24=function(on){aw34(on);if(on&&AW24&&WM34.aw&&!AW24.o34){AW24.o34=1;AW24.src=WM34.aw;try{var p=AW24.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}};
 var rcImg34=rcImg;rcImg=function(o){var p=rcImg34(o);return RIM34[p]||p};
@@ -7000,7 +7000,7 @@ function give34(name,blob){if(!OWN34&&window.claude&&claude.use)return Promise.r
 function gerr34(e){var c=e&&e.code||"";return c==="declined"?"Not saved. Tap again when you are ready.":c==="rate_limited"?"One moment, then tap again.":"The Claude app on this phone can\u2019t save files. Write \u201csend me the offline app\u201d in the chat."}
 /* the whole app as one file. His own numbers are not in it, because the address it goes to is public */
 function app34(){if(WM34.busy)return;WM34.er="";if(WM34.app){give34("StrongPlan.zip",WM34.app).then(function(){WM34.sv=1;up34();toast("Saved")}).catch(function(e){WM34.er=gerr34(e);up34()});return}
- WM34.busy="app";WM34.pc=0;up34();new Promise(function(ok,no){rcLoad();var n=0,t=setInterval(function(){if(RC){clearInterval(t);ok()}else if(n++>60){clearInterval(t);no({m:1})}},250)}).then(function(){var A=[["index.html","off/page.txt",1],["sw.js","off/sw.js",1],["manifest.json","off/manifest.json",1],["robots.txt","off/robots.txt",1],["privacy.html","off/privacy.txt",1],["api/whoop.js","off/whoop.txt",1],["dm.woff","off/dm.woff",0],["i180.png","off/i180.png",0],["i192.png","off/i192.png",0],["i512.png","off/i512.png",0],["g19/g3d.js","g19/g3d.js",1],["g19/moves.js","g19/moves.js",1],["g19/body.json","g19/body.json",1],["g19/awake.mp4","g19/awake.mp4",0],["recipes.json","recipes.json",1]],R={},bad=null,L=A.map(function(x){return [x[0],x[1],x[2],1]}).concat(pics34().map(function(p){return [p,p,0,0]}));
+ WM34.busy="app";WM34.pc=0;up34();new Promise(function(ok,no){rcLoad();var n=0,t=setInterval(function(){if(RC){clearInterval(t);ok()}else if(n++>60){clearInterval(t);no({m:1})}},250)}).then(function(){var A=[["index.html","off/page.txt",1],["sw.js","off/sw.js",1],["manifest.json","off/manifest.json",1],["robots.txt","off/robots.txt",1],["privacy.html","off/privacy.txt",1],["api/whoop.js","off/whoop.txt",1],["dm.woff","off/dm.woff",0],["i180.png","off/i180.png",0],["i192.png","off/i192.png",0],["i512.png","off/i512.png",0],["g20/g3d.js","g20/g3d.js",1],["g20/moves.js","g20/moves.js",1],["g20/body.json","g20/body.json",1],["g20/awake.mp4","g20/awake.mp4",0],["recipes.json","recipes.json",1]],R={},bad=null,L=A.map(function(x){return [x[0],x[1],x[2],1]}).concat(pics34().map(function(p){return [p,p,0,0]}));
   return each34(L,8,function(x){return get34(x[1]).then(function(u){R[x[0]]={n:x[0],u:u,z:x[2]}},function(e){if(x[3])bad=e||1})},function(d,n){var p=Math.round(d/n*100);if(p!==WM34.pc){WM34.pc=p;up34()}}).then(function(){if(bad)throw bad;return mkzip34(L.map(function(x){return R[x[0]]}).filter(Boolean))})}).then(function(b){WM34.app=b;WM34.mb=Math.round(b.size/1e5)/10;WM34.busy="";return give34("StrongPlan.zip",b).then(function(){WM34.sv=1;up34();toast("Saved")},function(e){WM34.er=e&&e.code==="declined"?"":gerr34(e);up34()})}).catch(function(){WM34.busy="";WM34.er="The internet dropped while packing. Tap again.";up34()})}
 /* his data, his photos and his clips in one file, to carry from one app to the other */
 function data34(){if(WM34.busy)return;WM34.busy="data";WM34.er="";up34();var enc=new TextEncoder(),J=function(o){return enc.encode(JSON.stringify(o))},F=[{n:"data.json",u:J({app:"strongplan",v:1,at:Date.now(),s:Object.assign({},S,{sess:null})}),z:1}];Object.keys(PIC32).reduce(function(q,k){return q.then(function(){var r=PIC32[k].r,p=r.p,m={hv:0};if(p){m.p=[p.m,p.x,p.y,p.z||1];F.push({n:"pics/"+k+".photo",u:new Uint8Array(p.a)})}if(r.s){m.s=r.s.m;F.push({n:"pics/"+k+".still",u:new Uint8Array(r.s.a)})}var end=function(){F.push({n:"pics/"+k+".json",u:J(m)})};if(!r.hv){end();return}return ptx32("readonly",function(s){return s.get(k+"|v")}).then(function(v){if(v){m.hv=1;m.v=v.m;F.push({n:"pics/"+k+".clip",u:new Uint8Array(v.a)})}}).catch(function(){}).then(end)})},Promise.resolve()).then(function(){return mkzip34(F)}).then(function(b){return give34("StrongPlan data "+today()+".zip",b)}).then(function(){WM34.dsv=1;toast("Saved")}).catch(function(e){WM34.er=gerr34(e)}).then(function(){WM34.busy="";up34()})}
@@ -7209,23 +7209,24 @@ var cards38=fgCards;fgCards=function(act){var h=cards38(act),n=done38();return n
 /* more colors for the kit, never yellow */
 CL16.push([.50,.045,.085],[.02,.16,.20],[.22,.25,.29],[.62,.20,.06],[.05,.055,.20],[.30,.42,.50]);/* 10 wine, 11 petrol, 12 steel, 13 rust, 14 midnight, 15 ice */
 /* a look can also carry: pt shorts design, c3 third color, gr gear (1 boxing boots, 2 Thai bands), bt boot color, fd how high the sides are faded */
-var mk39=mk16;mk16=function(d){var l=mk39(d);if(d.pt!=null){l.pat=d.pt;l.c3=CL16[d.c3!=null?d.c3:d.tc];l.wb=d.pt>7.5?.082:d.pt>6.5?.070:.042;if(d.pt<5.6&&d.pt>4.4)l.wb=.045}if(d.gr!=null){l.gear=d.gr;l.boots=CL16[d.bt!=null?d.bt:1]}if(d.fd!=null)l.fade=d.fd;if(d.hd)l.hd=d.hd;if(d.bo)l.bo=d.bo;if(d.bx!=null)l.browb=d.bx;if(d.hl!=null)l.line=d.hl;return l};
+var HC39=[[.022,.019,.018],[.052,.036,.027],[.098,.064,.041],[.165,.112,.070],[.26,.19,.118],[.42,.33,.21],[.17,.075,.042],[.33,.33,.34]];
+var mk39=mk16;mk16=function(d){var l=mk39(d);if(d.pt!=null){l.pat=d.pt;l.c3=CL16[d.c3!=null?d.c3:d.tc];l.wb=d.pt>7.5?.082:d.pt>6.5?.070:.042;if(d.pt<5.6&&d.pt>4.4)l.wb=.045}if(d.gr!=null){l.gear=d.gr;l.boots=CL16[d.bt!=null?d.bt:1]}if(d.fd!=null)l.fade=d.fd;if(d.hd){l.hd=d.hd;l.hair=HC39[d.hc]}if(d.bo)l.bo=d.bo;if(d.bx!=null)l.browb=d.bx;if(d.hl!=null)l.line=d.hl;return l};
 /* the twenty-five. sk skin, hs hair, hc hair color, bd beard, ec eyes, jw jaw, ns nose, wd face, bw brows, sc/tc/c3 kit colors, ln shorts length, pt design, gr gear, bt boots, fd fade */
 var CAST39={
  isl:{hl:0.1,sk:2,hs:10,hc:1,bd:2,ec:1,jw:.2,ns:.1,wd:-.15,bw:.5,bx:.5,sc:11,tc:1,c3:0,ln:0,pt:3,fd:.050,hd:[.75,.1,.25,-.15,.1,.25,.45,.45,.45,.8,.15,-.35,.2,.25,.15,.6],bo:[.2,.45,.2,.0,.1,-.2,.3,.1]},
- kha:{hl:0.3,sk:2,hs:3,hc:2,bd:3,ec:2,jw:.6,ns:.55,wd:.45,bw:.6,bx:.9,sc:14,tc:1,c3:12,ln:0,pt:6,fd:.060,hd:[-.1,-.2,.2,.5,.8,.1,-.35,.55,.2,.35,.7,-.2,-.35,.6,.55,1],bo:[.3,.8,.1,.15,.35,.65,.8,.12]},
+ kha:{hl:0.3,sk:2,hs:3,hc:1,bd:3,ec:1,jw:.6,ns:.55,wd:.45,bw:.6,bx:.9,sc:14,tc:1,c3:12,ln:0,pt:6,fd:.060,hd:[-.1,-.2,.2,.5,.8,.1,-.35,.55,.2,.35,.7,-.2,-.35,.6,.55,1],bo:[.3,.8,.1,.15,.35,.65,.8,.12]},
  mer:{hl:0.9,sk:3,hs:4,hc:0,bd:1,ec:1,jw:.45,ns:.75,wd:.3,bw:.9,bx:.8,sc:13,tc:0,c3:1,ln:0,pt:1,fd:.055,hd:[-.55,-.35,-.1,.35,.45,.55,.1,.2,.85,.55,-.5,.25,.35,.45,.6,.9],bo:[.75,.5,.6,.5,.6,.15,.95,0]},
  arm:{hl:-0.35,sk:3,hs:5,hc:0,bd:1,ec:0,jw:-.1,ns:.2,wd:.15,bw:.7,bx:.2,sc:7,tc:0,c3:1,ln:0,pt:4,fd:.045,hd:[.1,.35,-.15,-.25,-.1,-.1,-.4,-.35,.3,.1,0,.35,-.1,-.1,.35,.2],bo:[.4,.3,.65,.45,.2,-.35,.1,0]},
- chi:{hl:0.35,sk:1,hs:9,hc:3,bd:1,ec:4,jw:.35,ns:-.1,wd:-.2,bw:.1,bx:.7,sc:12,tc:0,c3:1,ln:1,pt:3,fd:.050,hd:[1,.5,.65,.1,.55,.75,.95,.75,.1,-.3,.35,-.6,.45,.35,.1,.55],bo:[-.1,.9,.35,-.1,-.15,-.1,.45,0]},
+ chi:{hl:0.35,sk:2,hs:9,hc:0,bd:2,ec:1,jw:.35,ns:-.1,wd:-.2,bw:.1,bx:.7,sc:12,tc:0,c3:1,ln:1,pt:3,fd:.050,hd:[.6,.1,.45,.25,.55,.75,.95,.75,.1,-.3,.35,-.6,.45,.35,.1,.55],bo:[-.1,.9,.35,-.1,-.15,-.1,.45,0]},
  top:{hl:-0.3,sk:3,hs:3,hc:0,bd:0,ec:0,jw:.55,ns:.0,wd:.35,bw:.55,bx:.4,sc:14,tc:1,c3:15,ln:0,pt:2,fd:.065,hd:[-.45,.15,.45,.6,.75,.0,-.3,.1,-.35,-.1,0,.7,.5,-.1,0,0],bo:[.9,.1,.9,.85,.3,-.3,.55,0]},
- per:{hl:0.6,sk:4,hs:2,hc:0,bd:2,ec:0,jw:.5,ns:.5,wd:-.05,bw:.45,bx:.9,sc:9,tc:1,c3:13,ln:0,pt:5,fd:.055,hd:[1.1,.0,.35,.35,.7,1,.7,.65,.35,.25,-.25,.45,-.2,.65,0,.1],bo:[.3,.7,.75,.35,.1,.1,.5,.2]},
+ per:{hl:0.6,sk:4,hs:2,hc:0,bd:1,ec:0,jw:.5,ns:.5,wd:-.05,bw:.45,bx:.9,sc:9,tc:1,c3:13,ln:0,pt:5,fd:.055,hd:[1.1,.0,.35,.35,.7,1,.7,.65,.35,.25,-.25,.45,-.2,.65,0,.1],bo:[.3,.7,.75,.35,.1,.1,.5,.2]},
  ngn:{sk:8,hs:0,hc:0,bd:3,ec:0,jw:.75,ns:1,wd:.55,bw:.4,bx:1,sc:10,tc:0,c3:1,ln:0,pt:1,fd:.030,hd:[.3,.55,.25,.7,.9,.55,.05,.35,.1,-.7,0,1.3,.3,.45,0,.1],bo:[.8,.4,1,.8,.4,.35,.6,.05]},
  pra:{hl:0.1,sk:5,hs:8,hc:0,bd:1,ec:1,jw:-.3,ns:.35,wd:-.45,bw:.25,bx:.1,sc:1,tc:2,c3:0,ln:0,pt:6,fd:.045,hd:[.9,.25,-.1,-.45,-.35,.6,.8,.1,.45,-.1,.2,.75,-.25,.05,0,0],bo:[-.4,.15,.2,-.25,-.3,-.3,-.2,0]},
- vol:{hl:0.7,sk:1,hs:4,hc:2,bd:2,ec:2,jw:.75,ns:.4,wd:.75,bw:.5,bx:.6,sc:3,tc:1,c3:15,ln:0,pt:5,fd:.050,hd:[-.85,-.1,.1,.7,.7,-.2,-.6,.3,-.1,.2,-.4,-.1,.1,.4,.45,.5],bo:[.6,.35,.5,.45,.85,.45,1,.2]},
+ vol:{hl:0.7,sk:1,hs:4,hc:2,bd:1,ec:2,jw:.75,ns:.4,wd:.75,bw:.5,bx:.6,sc:3,tc:1,c3:15,ln:0,pt:5,fd:.050,hd:[-.85,-.1,.1,.7,.7,-.2,-.6,.3,-.1,.2,-.4,-.1,.1,.4,.45,.5],bo:[.6,.35,.5,.45,.85,.45,1,.2]},
  hol:{hl:-0.4,sk:5,hs:1,hc:0,bd:0,ec:0,jw:-.05,ns:.55,wd:.35,bw:.3,bx:-.1,sc:5,tc:0,c3:1,ln:0,pt:4,fd:.045,hd:[-.2,.4,-.35,.0,-.2,.35,-.6,-.15,-.15,-.45,0,.6,-.45,.0,0,0],bo:[.0,-.1,.25,.05,-.1,.1,.0,0]},
- mcg:{hl:0.0,sk:1,hs:9,hc:1,bd:0,ec:2,jw:.15,ns:-.15,wd:-.1,bw:.45,bx:.3,sc:12,tc:13,c3:1,ln:0,pt:1,fd:.060,hd:[.35,.2,.75,-.35,.25,.5,.35,-.2,.55,.45,0,.1,.55,.1,0,0],bo:[.25,.3,.6,.2,-.1,-.45,.1,0]},
- gsp:{hl:0.8,sk:2,hs:10,hc:2,bd:1,ec:3,jw:.4,ns:.1,wd:.1,bw:.15,bx:.5,sc:1,tc:12,c3:0,ln:1,pt:3,fd:.055,hd:[.2,-.1,.0,.45,.35,.0,.1,.2,-.2,.0,.45,-.25,-.1,.75,.2,.3],bo:[.95,.65,.7,.6,.65,-.2,.5,0]},
- yan:{hl:0.2,sk:1,hs:2,hc:5,bd:0,ec:4,jw:.25,ns:-.5,wd:.3,bw:-.35,bx:.2,sc:4,tc:0,c3:1,ln:0,pt:2,fd:.050,hd:[-.3,.0,.3,-.1,.4,.95,.25,.6,-.7,-.5,.3,-.5,.4,.15,0,.45],bo:[.2,.2,.3,.25,.5,.0,.4,0]},
+ mcg:{hl:0.0,sk:1,hs:9,hc:2,bd:1,ec:2,jw:.15,ns:-.15,wd:-.1,bw:.45,bx:.3,sc:12,tc:13,c3:1,ln:0,pt:1,fd:.060,hd:[.35,.2,.75,-.35,.25,.5,.35,-.2,.55,.45,0,.1,.55,.1,0,0],bo:[.25,.3,.6,.2,-.1,-.45,.1,0]},
+ gsp:{hl:0.8,sk:2,hs:10,hc:1,bd:1,ec:3,jw:.4,ns:.1,wd:.1,bw:.15,bx:.5,sc:1,tc:12,c3:0,ln:1,pt:3,fd:.055,hd:[.2,-.1,.0,.45,.35,.0,.1,.2,-.2,.0,.45,-.25,-.1,.75,.2,.3],bo:[.95,.65,.7,.6,.65,-.2,.5,0]},
+ yan:{hl:0.2,sk:1,hs:2,hc:3,bd:0,ec:4,jw:.25,ns:-.5,wd:.3,bw:-.35,bx:.2,sc:4,tc:0,c3:1,ln:0,pt:2,fd:.050,hd:[-.3,.0,.3,-.1,.4,.95,.25,.6,-.7,-.5,.3,-.5,.4,.15,0,.45],bo:[.2,.2,.3,.25,.5,.0,.4,0]},
  usy:{sk:1,hs:3,hc:2,bd:2,ec:3,jw:.45,ns:.35,wd:.05,bw:.15,sc:11,tc:1,c3:15,ln:1,pt:8,gr:1,bt:1,fd:.055},
  can:{sk:2,hs:2,hc:0,bd:2,ec:1,jw:.6,ns:.05,wd:.45,bw:.1,sc:14,tc:1,c3:13,ln:1,pt:8,gr:1,bt:13,fd:.050},
  cra:{sk:7,hs:1,hc:0,bd:1,ec:0,jw:.3,ns:.5,wd:-.05,bw:.3,sc:5,tc:1,c3:0,ln:1,pt:8,gr:1,bt:0,fd:.045},
@@ -7241,7 +7242,7 @@ var CAST39={
 var KIT39=["pt","gr","bt","c3","fd"];function kit39(k){var o={};KIT39.forEach(function(q){if(CAST39[k][q]!=null)o[q]=CAST39[k][q]});return o}
 var lkd39=lkd32;lkd32=function(k){var c=CAST39[k];return !c?lkd39(k):(S.fl||{})[k]?Object.assign(kit39(k),lkd39(k)):Object.assign({},DF16,{by:cls32(k)},c)};
 /* the other man is a new one on every page too, dressed for the same sport */
-var RIV39=[{sk:1,hs:2,hc:4,bd:2,ec:3,jw:.3,ns:.1,wd:.1,bw:.2,fd:.05},{sk:7,hs:3,hc:0,bd:1,ec:0,jw:.5,ns:.5,wd:.3,bw:.3,fd:.055},{sk:3,hs:0,hc:0,bd:3,ec:1,jw:.7,ns:.4,wd:.5,bw:.5,fd:.03},{sk:2,hs:5,hc:2,bd:1,ec:2,jw:.1,ns:.2,wd:-.1,bw:.2,fd:.045},{sk:5,hs:4,hc:0,bd:2,ec:1,jw:.2,ns:.3,wd:0,bw:.4,fd:.05},{sk:0,hs:1,hc:6,bd:3,ec:3,jw:.6,ns:.2,wd:.4,bw:.4,fd:.04},{sk:8,hs:2,hc:0,bd:0,ec:0,jw:.4,ns:.6,wd:.2,bw:.2,fd:.05},{sk:4,hs:3,hc:0,bd:2,ec:1,jw:.4,ns:.2,wd:.2,bw:.5,fd:.06}];
+var RIV39=[{sk:1,hs:10,hc:3,bd:2,ec:3,jw:.3,ns:.1,wd:.1,bw:.2,bx:.5,fd:.05,hd:[.4,0,.3,.2,.4,.3,.3,.3,.3,.2,.4,-.2,0,.4,.3,.4],bo:[.2,.3,.2,.2,.2,.1,.3,.1]},{sk:7,hs:3,hc:0,bd:1,ec:0,jw:.5,ns:.7,wd:.3,bw:.3,bx:.6,fd:.055,hd:[-.2,.3,.1,.4,.5,.6,.2,.2,-.1,-.4,0,1,.2,.1,0,0],bo:[.5,.4,.7,.5,.2,-.1,.3,0]},{sk:3,hs:0,hc:0,bd:3,ec:1,jw:.5,ns:.4,wd:.4,bw:.5,bx:.8,fd:.03,hd:[-.4,-.3,.1,.5,.7,0,-.2,.4,.4,.5,-.5,0,-.2,.7,.8,.7],bo:[.4,.5,.3,.4,.5,.4,.7,.1]},{sk:2,hs:5,hc:2,bd:1,ec:2,jw:.1,ns:.2,wd:-.1,bw:.2,bx:.3,fd:.045,hd:[.8,.3,.4,-.3,-.1,.5,.7,-.1,.5,.4,.3,.1,.3,.2,0,0],bo:[-.2,.2,.4,0,-.2,-.3,0,0]},{sk:5,hs:4,hc:0,bd:2,ec:1,jw:.2,ns:.4,wd:0,bw:.4,bx:.4,fd:.05,hd:[.2,.2,-.2,0,.1,.7,.3,.2,0,-.3,-.3,.7,-.3,.1,0,0],bo:[.1,.5,.3,.2,0,-.2,.2,.1]},{sk:1,hs:1,hc:2,bd:3,ec:3,jw:.6,ns:.2,wd:.4,bw:.4,bx:.7,fd:.04,hd:[-.3,0,.2,.6,.6,-.1,-.4,.5,.1,.2,.6,-.3,.1,.6,.5,.8],bo:[.6,.4,.5,.5,.6,.3,.8,.1]},{sk:8,hs:2,hc:0,bd:0,ec:0,jw:.4,ns:.8,wd:.2,bw:.2,bx:.4,fd:.05,hd:[.6,.4,.1,.1,.4,.8,.6,.1,0,-.5,0,1.1,.1,.2,0,0],bo:[.1,.3,.6,.2,-.1,-.3,.1,0]},{sk:4,hs:3,hc:0,bd:2,ec:1,jw:.4,ns:.2,wd:.2,bw:.5,bx:.5,fd:.06,hd:[0,.1,.5,.4,.5,.3,.1,.3,.5,.6,-.3,.2,.4,.3,.4,.3],bo:[.4,.6,.4,.4,.3,.1,.5,.1]}];
 var RKT39=[[2,0,1],[3,1,12],[4,0,1],[10,1,0],[7,1,0],[1,0,2],[12,2,1],[5,0,1],[13,0,1],[11,1,2]],RF39={};
 function riv39(k){if(RF39[k]&&RF39[k].j===JSON.stringify(lkd32(k)))return RF39[k].l;var me=lkd32(k),i=Math.max(0,ORD38.indexOf(k)),r=0,a=(CMF[k]||{}).a,q;/* never the same skin and hair as the man he fights, never the same color of shorts */while(r<8&&(Math.abs(RIV39[(i*3+r)%8].sk-me.sk)<2))r++;var m=RIV39[(i*3+r)%8];for(r=0;r<10;r++){q=RKT39[(i*7+3+r)%10];if(q[0]!==me.sc&&!(q[0]===1&&me.sc===15)&&!(q[0]===12&&me.sc===0)&&!(q[0]===4&&m.hc===6))break}
  var d=Object.assign({},DF16,m,{sc:q[0],tc:q[1],c3:q[2],by:cls32(k),ln:a==="b"?1:0,pt:a==="b"?8:a==="m"?7:[1,4,6,3,5][i%5],gr:a==="b"?1:a==="m"?2:0,bt:q[1]}),b=bod38(k),l=Object.assign(mk16(d),b?{bulk:b.bulk*.80-.06,frame:b.frame*.72-.05,belly:b.belly,cut:b.cut*.9}:{});RF39[k]={j:JSON.stringify(me),l:l};return l}
@@ -7280,7 +7281,7 @@ function ent40(R,t,asp){var q=Math.max(0,Math.min(1,t/R.ent)),e=G3.m.ease(q),L=l
 function fen40(R,t){var a=0,b=R.dur+9,i;for(i=0;i<R.cut.length;i++){if(R.cut[i]<=t+1e-6)a=R.cut[i];else{b=R.cut[i];break}}return R.s.some(function(s){return s.sc.fence&&(s.fe==null?s.b:s.fe)>a+.02&&(s.fs==null?s.a:s.fs)<b-.02})}
 var cam40=cam20;cam20=function(R){var c=cam40(R);return function(u,asp){var t=u*R.dur,o=VW20;if(R.ent&&t<R.ent-1e-6)return ent40(R,t,asp);if(!R.o.fr||fen40(R,t))return c(u,asp);VW20=VW40;try{return c(u,asp)}finally{VW20=o}}};
 /* standing tall, fists down, breathing: the first thing you see is how he is built */
-var SP40=[0,1.0,1.62];
+var SP40=[0,1.15,1.55];
 /* not everyone waits the same way: arms down, fists ready at the waist, or arms wide and chin up */
 var WAY40={isl:[0,14],kha:[1,8],mer:[2,-16],arm:[1,20],chi:[2,6],top:[0,-18],per:[0,24],ngn:[2,10],pra:[0,-24],vol:[1,-14],hol:[2,18],mcg:[2,-22],gsp:[1,12],yan:[0,-10]};
 function sta40(t,big,wy){var b=Math.sin(t*2.3),ab=17+(big>1?5:0)+.7*b,Z={root:[0,.962+.0025*b,0],yaw:0,lean:-1.5,roll:0,sp:-5-1.1*b,lat:0,tw:0,nt:0,nk:(wy===2?-3:8)+.8*b,nl:0,shr:1+1.5*b,hL:{ang:wy===1?[12,ab+3,80,52]:wy===2?[-6,ab+15,34,10]:[4,ab,26,14],sup:wy===1?-48:-62,k:"grip"},hR:{ang:wy===1?[12,ab+3,80,52]:wy===2?[-6,ab+15,34,10]:[4,ab,26,14],sup:wy===1?-48:-62,k:"grip"},fL:{p:[.175,0,.03],fw:[.27,0,.963],heel:0,pole:[.12,0,1]},fR:{p:[-.175,0,-.01],fw:[-.27,0,.963],heel:0,pole:[-.12,0,1]}},m=G3.m,Q=G3.solve(Z);["L","R"].forEach(function(z){var h=Q.hands[z],J=Q.J;Z["h"+z]={g:h.g.slice(),dir:h.y.slice(),th:h.t.slice(),pole:m.nrm(m.sub(J["el"+z],m.lerp(J["sh"+z],J["wr"+z],.5))),pro:0,shr:null,k:"grip"}});return fxAnk(Z)}
@@ -7291,9 +7292,9 @@ var rp40=reelPose;reelPose=function(R,t){var o=rp40(R,t);if(!(R.ent&&t<R.ent-1e-
 function win40(k,o,f){var F=ftr23(k),R=mk21(Object.assign({a:k,b:"box",d0:F.D,v:"high",fr:1,real:1},o),"t:"+hw38(k)+";"+in40(k,"high")+F.win.replace(/\b([wW])([\d.]+)/g,function(m,a,n){return a+(+n*f).toFixed(2)}));R.ent=R.cut[1]||0;return R}
 /* the card on the list: the same man close up, hands down, hands up, his best shot, and again */
 function card40(k){var F=ftr23(k),R=mk21({a:k,b:"box",d0:F.D,v:"high",fr:1,real:1,solo:1,nf:1},in40(k,"high"));R.ent=R.cut[1];R.dur=R.ent-.002;R.card=1;return R}
-var rl40=rl23;rl23=function(id){var cm=/^card-([a-z]+)$/.exec(id);if(cm&&!RL23[id]&&CAST39[cm[1]])RL23[id]=reelRc(card40(cm[1]));var m=/^(hero|win)-([a-z]+)$/.exec(id);if(m&&!RL23[id]&&CAST39[m[2]]){var R=win40(m[2],{},m[1]==="hero"?1.3:1.5);if(m[1]==="hero")R.pad=[.12,.25];RL23[id]=reelRc(R,{look2:foe32(m[2])})}var rc=rl40(id);if(rc&&rc.R&&/^sig-/.test(id)&&CAST39[id.split("-")[1]]){rc.R.o.fr=1;rc.R.o.real=1}return rc};
+var rl40=rl23;rl23=function(id){var cm=/^card-([a-z]+)$/.exec(id);if(cm&&!RL23[id]&&CAST39[cm[1]])RL23[id]=reelRc(card40(cm[1]));var m=/^(hero|win)-([a-z]+)$/.exec(id);if(m&&!RL23[id]&&CAST39[m[2]]){var R=win40(m[2],{},m[1]==="hero"?1.3:1.5);if(m[1]==="hero")R.pad=[.11,.185];RL23[id]=reelRc(R,{look2:foe32(m[2])})}var rc=rl40(id);if(rc&&rc.R&&/^sig-/.test(id)&&CAST39[id.split("-")[1]]){rc.R.o.fr=1;rc.R.o.real=1}return rc};
 /* the names wait until both men are there */
-var tagOn40=tagOn32;tagOn32=function(v,k){tagOn40(v,k);if(!v.tg||v.k40)return;v.k40=1;var R0=v.rc.R;if(R0&&/^fight:hero-/.test(v.name)){var pd=v.tm>50?[.20,.33]:[.12,.25];if(!R0.pad||R0.pad[0]!==pd[0]){R0.pad=pd;R0.mx=null}}var f=v.tick;v.tick=function(w){var R=w.rc.R,t=R?(w.rc.wf?w.rc.wf(w.u*w.rc.dur):w.u*w.rc.dur):0;if(R&&R.ent&&t<R.ent)w.tg.forEach(function(e){e.style.opacity="0"});else f(w)}};
+var tagOn40=tagOn32;tagOn32=function(v,k){tagOn40(v,k);if(!v.tg||v.k40)return;v.k40=1;var R0=v.rc.R;if(R0&&/^fight:hero-/.test(v.name)){var pd=v.tm>50?[.20,.33]:[.11,.185];if(!R0.pad||R0.pad[0]!==pd[0]){R0.pad=pd;R0.mx=null}}var f=v.tick;v.tick=function(w){var R=w.rc.R,t=R?(w.rc.wf?w.rc.wf(w.u*w.rc.dur):w.u*w.rc.dur):0;if(R&&R.ent&&t<R.ent)w.tg.forEach(function(e){e.style.opacity="0"});else f(w)}};
 /* "Watch him fight": the same entrance, and a view that cuts like on television. The other views are one tap away */
 var TV40=[["tv","TV"],["beh","Behind"],["side","Side"],["mir","Mirror"]];
 var cpVw40=cpVw;cpVw=function(R){if(!R.vt)return cpVw40(R);var tv=R.tv!==0;if(tv){R.o.fr=1;R.o.real=1;R.o.flip=0;R.vw=R.vt;R.pad=cpPad()}else{R.o.fr=0;R.o.real=0;cpVw40(R)}R.ent=tv?R.en0:0;R.bx=R.mx=R.mg=null};
@@ -7304,6 +7305,30 @@ document.addEventListener("click",function(e){var el=e.target.closest&&e.target.
 function kit40(l,a){if(!l||l.gear!=null||l.pat!=null)return l;var q="_k"+a;if(l[q])return l[q];var i=OP16.indexOf(l),o=Object.assign({},l,{_a:undefined});if(i<0)i=Math.round((l.skin[0]+l.shorts[1])*40)%9;delete o._a;["_kb","_km","_kg"].forEach(function(k){delete o[k]});o.c3=l.trim===CL16[1]?CL16[0]:CL16[1];if(a==="b"){o.pat=8;o.wb=.082;o.gear=1;o.boots=l.trim;o.hem=Math.min(l.hem,.60)}else if(a==="m"){o.pat=7;o.wb=.070;o.gear=2;o.boots=l.trim;o.hem=.70}else{o.pat=[1,3,4,6,2,5,1,4,6][i%9];o.wb=.042;o.gear=0;o.boots=l.trim}Object.defineProperty(l,q,{value:o,enumerable:false,configurable:true});return o}
 var foe40=foe20;foe20=function(l){return kit40(foe40(l),typeof art25==="function"?art25():"g")};
 var rl40b=rl23;rl23=function(id){var rc=rl40b(id);if(rc&&id.indexOf("opp-")===0){if(!rc.l40)rc.l40=rc.look1;rc.look1=kit40(rc.l40,art25())}return rc};
+
+
+/* ================================================================
+   Strong Plan 2, part 41: real MMA gloves. The glove is grown out of the hand itself: a thick pad over the back of the hand and the knuckles, a thin shell round the palm, open fingers, a wrist strap.
+   ================================================================ */
+function glv41(g,s,hk,C){var H=G3.handRaw(hk),n=H.p.length/3,m=G3.m,ss=function(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},P=[],T=[],pd=[],N=[],i,j,flat=hk!=="grip";
+ for(i=0;i<n;i++){var x=H.p[i*3]/1e5,y=H.p[i*3+1]/1e5,z=H.p[i*3+2]/1e5,q=[(H.q[i*4]<<24>>24)/127,(H.q[i*4+1]<<24>>24)/127,(H.q[i*4+2]<<24>>24)/127];
+  /* where there is glove at all: not on the thumb, not past the first finger joint */
+  var c=ss(-.036,-.027,x),pl=ss(-.064,-.052,y);if(!flat)c=Math.max(c,pl*ss(-.050,-.038,x));else c=ss(-.124,-.112,y);
+  c*=1-ss(.026,.036,z)*ss(-.014,-.028,x);c*=1-ss(.030,.042,y);
+  var b=ss(-.022,-.002,x)*ss(-.014,-.034,y);if(!flat)b=Math.max(b,ss(-.080,-.090,y)*ss(-.034,-.020,x));b*=.6+.4*ss(.052,.036,Math.abs(z));
+  P.push([x,y,z]);N.push(q);pd.push(b*c);T.push(c)}
+ var I=[],nb=P.map(function(){return {}});for(i=0;i<H.t.length;i+=3){var a=H.t[i],d=H.t[i+1],e=H.t[i+2];if(T[a]<=.02||T[d]<=.02||T[e]<=.02)continue;I.push(a,d,e);nb[a][d]=nb[a][e]=nb[d][a]=nb[d][e]=nb[e][a]=nb[e][d]=1}
+ nb=nb.map(function(o){return Object.keys(o).map(Number)});
+ var Q=P.map(function(p,i){return m.mad(p,N[i],T[i]*.0040-.0006+pd[i]*.0115)});
+ /* the pad bridges the valleys between the fingers */
+ for(j=0;j<14;j++)Q=Q.map(function(p,i){var L=nb[i];if(!L.length||T[i]<.5)return p;var w=.12+.5*pd[i],v=[0,0,0];L.forEach(function(k){v=m.add(v,Q[k])});return m.lerp(p,m.mul(v,1/L.length),w)});
+ var M=P.map(function(){return [0,0,0]});for(i=0;i<I.length;i+=3){var A=Q[I[i]],f=m.crs(m.sub(Q[I[i+1]],A),m.sub(Q[I[i+2]],A));if(m.dot(f,N[I[i]])<0)f=m.mul(f,-1);[0,1,2].forEach(function(k){M[I[i+k]]=m.add(M[I[i+k]],f)})}
+ var sg=s==="L"?1:-1,o=g.v.length/9;Q.forEach(function(p,i){var c=C[0],v=m.nrm(M[i][0]||M[i][1]||M[i][2]?M[i]:N[i]),y=P[i][1],x=P[i][0],l=1;
+  /* stitched edges and the seam in the middle of the pad */if(T[i]<.55)l=.55;else if(pd[i]>.10&&pd[i]<.34)l=.60;else if(!flat&&pd[i]>.6&&Math.abs(y+.074)<.0022)l=.55;g.v.push(p[0]*sg,p[1],p[2],v[0]*sg,v[1],v[2],c[0]*l,c[1]*l,c[2]*l)});I.forEach(function(k){g.i.push(o+k)});
+ /* cuff and strap round the wrist */
+ var AX=[0,1,0,0,1,0,0,0,0,0,1,0];g.lathe([[-.030,.0290],[-.026,.0318],[.050,.0372],[.055,.0364],[.056,.0320]],28,C[0],AX);g.lathe([[-.006,.0330],[-.004,.0352],[.028,.0374],[.030,.0350]],28,C[1],AX);g.lathe([[.008,.0368],[.0085,.0372],[.0125,.0375],[.013,.0370]],28,C[2],AX)}
+var mmaGeo41=mmaGeo;mmaGeo=function(){mmaGeo41();if(mmaGeo.d41||!G3OK)return;mmaGeo.d41=1;[["a",[.030,.031,.035],[.62,.085,.06],[.80,.81,.82]],["b",[.040,.085,.26],[.76,.78,.80],[.045,.09,.28]]].forEach(function(c){["L","R"].forEach(function(s){["grip","flat","rest"].forEach(function(h){G3.part("mg"+c[0]+h+s,function(g){glv41(g,s,h,c.slice(1))})})})})};
+mmaParts=function(P,S0,two){mmaGeo();return ["L","R"].map(function(z){var h=S0.hands[z];return {k:"mg"+(two?"b":"a")+h.k+z,m:h.M,fit:0}})};
 
 load();(S.cust||[]).forEach(addCustomEx);applyAdd();render();
 })();
