@@ -1,0 +1,33 @@
+name: Recipe pictures
+# copies the recipe pictures from the running app into this repository, once, and checks every one
+on:
+  push:
+    paths: [pictures.txt, .github/workflows/pictures.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy and check
+        run: |
+          mkdir -p rc
+          if ! sha256sum -c --quiet pictures.txt; then
+            cut -c67- pictures.txt | while read -r p; do
+              curl -fsS --retry 4 --retry-delay 3 -o "$p" "https://strongplan.vercel.app/$p" || echo "missed $p"
+              sleep 0.1
+            done
+            sha256sum -c --quiet pictures.txt
+          fi
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rc
+          git diff --cached --quiet && exit 0
+          git commit -m "Add the recipe pictures"
+          git pull --rebase origin main
+          git push
