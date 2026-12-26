@@ -189,7 +189,7 @@ void shape(inout vec3 p,inout vec3 n){if(uX[0].w<.5)return;float ax=abs(p.x),sx=
  p.x*=1.+uX[6].z*.055*hd;float no=ga(r.x,.020)*ga(y-1.657,.018)*smoothstep(.080,.098,r.z);p.x*=1.+uX[6].y*.34*no;p.z+=uX[6].y*.0045*no;float br=ga(y-1.710,.009)*smoothstep(.07,.088,r.z)*step(ax,.06);p.z+=uX[6].w*.0035*br;
  if(uSh>.5&&uSh<1.5){/* shorts: cloth stands off the leg and widens to the hem */
   float hem=uX[3].w,wst=uX[4].w,t=clamp((.90-y)/max(.05,.90-hem),0.,1.),lg=smoothstep(.905,.835,y);
-  vec2 c1=vec2(0.,-.008),q1=p.xz-c1;vec2 rad1=vec2(.167+.015*max(uX[5].x,0.)+uX[5].y*.024,.119+.015*max(uX[5].x,0.)+uX[5].y*.034);float l1=length(q1/rad1);vec2 o1=c1+q1/max(l1,.001)*max(l1,1.);
+  vec2 c1=vec2(0.,-.008),q1=p.xz-c1;vec2 rad1=vec2(.167+.015*max(uX[5].x,0.)+uX[5].y*.024,.119+.015*max(uX[5].x,0.)+uX[5].y*.034);float l1=length(q1/rad1);float hug=mix(.70,1.,smoothstep(wst-.012,wst-.085,y));vec2 o1=c1+q1/max(l1,.001)*max(l1,hug);
   float lr=mix(.101,.108+.019*uX[8].w,t)+.017*max(uX[5].x,0.);vec2 c2=vec2(sx*mix(.092,.103,t),mix(-.004,.004,t)),q2=p.xz-c2;float l2=length(q2);vec2 o2=c2+q2/max(l2,.001)*max(l2+.004,lr);if(o2.x*sx<.003)o2.x=sx*.003;
   vec2 o=mix(o1,o2,lg);vec2 n1=normalize(q1/(rad1*rad1)),n2=normalize(q2+1e-5);vec3 nn=normalize(vec3(mix(n1,n2,lg),.06));nn=vec3(nn.x,-.04,nn.y);p.xz=o+normalize(o-mix(c1,c2,lg)+1e-5)*.005;n=normalize(mix(n,nn,.88));if(y>wst-.03)p.xz+=n.xz*.002;}
  else if(uSh>2.5){p+=n*(.0045+.004*uX[7].w*(1.-hand));}
@@ -269,7 +269,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uE-vP);if(dot(N,V)<-.2)N=-N;vec3 ba
  else if(uK>.5){act=clamp(vC.x,0.,1.);cav=vC.y;ao=vC.z;base=lk?skinc(vR,wet):uB;
   /* muscle fibres: thin, uneven grooves that vanish before they get smaller than a pixel */
   float w=fwidth(vF),m=vC.w*smoothstep(.0045,.0012,w);if(lk){m*=.16+.35*uX[5].z;act*=uX[5].w;cav*=.55+.7*uX[5].z;ao=mix(1.,ao,.92);}
-  if(m>.01){float wob=vF+.0016*sin(vR.y*38.+vR.x*21.)+.0009*sin(vR.y*91.);float a=n1(wob*260.+11.),b=n1(wob*560.+3.)*smoothstep(.0022,.0008,w);line=(smoothstep(.52,.98,a)*.9+b*.45)*m;
+  {float wob=vF+.0016*sin(vR.y*38.+vR.x*21.)+.0009*sin(vR.y*91.);float a=n1(wob*260.+11.),b=n1(wob*560.+3.)*smoothstep(.0022,.0008,w);line=(smoothstep(.52,.98,a)*.9+b*.45)*m;
    float ht=-line*.00044;vec3 dx=dFdx(vP),dy=dFdy(vP),r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(dFdx(ht)*r1+dFdy(ht)*r2);N=normalize(abs(det)*N-g);}
   t=smoothstep(.04,.60,act);vec3 h=mix(uG,uH,smoothstep(.30,.92,act));base=mix(base,h,t);base*=1.+cav*mix(.30,.38,t)-line*mix(.045,.105,t);}
  else base=vC.rgb;
@@ -304,7 +304,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uE-vP);if(dot(N,V)<-.2)N=-N;vec3 ba
  else if(uK>.5){act=clamp(vC.x,0.,1.);cav=vC.y;ao=vC.z;base=uB;
   /* muscle fibres: thin, uneven grooves that vanish before they get smaller than a pixel */
   float w=fwidth(vF),m=vC.w*smoothstep(.0045,.0012,w);
-  if(m>.01){float wob=vF+.0016*sin(vR.y*38.+vR.x*21.)+.0009*sin(vR.y*91.);float a=n1(wob*260.+11.),b=n1(wob*560.+3.)*smoothstep(.0022,.0008,w);line=(smoothstep(.52,.98,a)*.9+b*.45)*m;
+  {float wob=vF+.0016*sin(vR.y*38.+vR.x*21.)+.0009*sin(vR.y*91.);float a=n1(wob*260.+11.),b=n1(wob*560.+3.)*smoothstep(.0022,.0008,w);line=(smoothstep(.52,.98,a)*.9+b*.45)*m;
    float ht=-line*.00044;vec3 dx=dFdx(vP),dy=dFdy(vP),r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(dFdx(ht)*r1+dFdy(ht)*r2);N=normalize(abs(det)*N-g);}
   t=smoothstep(.04,.60,act);vec3 h=mix(uG,uH,smoothstep(.30,.92,act));base=mix(base,h,t);base*=1.+cav*mix(.30,.38,t)-line*mix(.045,.105,t);}
  else base=vC.rgb;
