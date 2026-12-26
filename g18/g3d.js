@@ -261,11 +261,11 @@ vec3 skinc(vec3 r,out float wet){float x=abs(r.x),y=r.y,z=r.z;vec3 c=uX[0].rgb;w
 float sh(){vec3 p=vS.xyz/vS.w*.5+.5;if(p.x<0.||p.x>1.||p.y<0.||p.y>1.)return 1.;float s=0.;for(int i=0;i<12;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/12.)*uQ*4.2;s+=texture(uD,vec3(p.xy+vec2(cos(a),sin(a))*r,p.z-.0007));}return s/12.;}
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
-void main(){vec3 N=normalize(vN),V=normalize(uE-vP);float fold=0.;{float dv=dot(N,V);if(uK>.5&&uK<1.5&&uX[0].w>.5){/* on the body the triangles are wound the other way round */fold=gl_FrontFacing?1.:smoothstep(.02,-.10,dv);N=normalize(mix(N,V+vec3(0.,.8,0.),fold));}else if(dv<-.2)N=-N;}vec3 base;float ao=1.,cav=0.,act=0.,line=0.,t=0.;
- float wet=0.;bool lk=uX[0].w>.5&&uK>.5,hid=lk&&uK<1.5&&uX[4].w>0.&&abs(vR.x)<.205&&vR.y>uX[3].w+.090&&vR.y<uX[4].w-.050||lk&&uK<1.5&&uX[9].w>.5&&uX[9].w<1.5&&vR.y<.258;
+void main(){vec3 N=normalize(vN),V=normalize(uE-vP);float fold=0.;{float dv=dot(N,V);if(uK>.5&&uK<1.5&&uX[0].w>.5){fold=smoothstep(.02,-.10,dv);N=normalize(mix(N,V+vec3(0.,.8,0.),fold));}else if(dv<-.2)N=-N;}vec3 base;float ao=1.,cav=0.,act=0.,line=0.,t=0.;
+ float wet=0.;bool cutc=false,lk=uX[0].w>.5&&uK>.5,hid=lk&&uK<1.5&&uX[4].w>0.&&abs(vR.x)<.205&&vR.y>uX[3].w+.090&&vR.y<uX[4].w-.050||lk&&uK<1.5&&uX[9].w>.5&&uX[9].w<1.5&&vR.y<.258;
  if(uK>2.5){/* cloth and hair layers */
   float ax=abs(vR.x),y=vR.y;
-  if(uSh<1.5){float hem=uX[3].w,ws=uX[4].w;if(ax>.225||y<hem||y>ws)discard;float fw2=fwidth(y);float pt=uX[9].y,wb=max(.040,uX[9].z),sz=abs(vR.z+.004),fz=fwidth(vR.z)+.0004,on=step(.5,uX[8].w),md=clamp((y-hem)/(ws-hem),0.,1.),ou=smoothstep(.075,.090,ax);vec3 c1=uX[3].rgb,c2=uX[4].rgb,c3=uX[11].rgb;base=c1;
+  if(uSh<1.5){float hem=uX[3].w,ws=uX[4].w;if(ax>.240||y<hem-.016||y>ws+.012)discard;cutc=ax>.225||y<hem||y>ws;float fw2=fwidth(y);float pt=uX[9].y,wb=max(.040,uX[9].z),sz=abs(vR.z+.004),fz=fwidth(vR.z)+.0004,on=step(.5,uX[8].w),md=clamp((y-hem)/(ws-hem),0.,1.),ou=smoothstep(.075,.090,ax);vec3 c1=uX[3].rgb,c2=uX[4].rgb,c3=uX[11].rgb;base=c1;
    if(pt<.5){base=mix(base,c2,smoothstep(.031,.028,sz)*smoothstep(.105,.112,ax)*on);base=mix(base,c2,smoothstep(hem+.014+fw2,hem+.014-fw2,y)*on);}
    else if(pt<1.5){float w=.026+.050*(1.-md)*(1.-md);base=mix(base,c3,smoothstep(w+.0075+fz,w+.0075-fz,sz)*ou);base=mix(base,c2,smoothstep(w+fz,w-fz,sz)*ou);}
    else if(pt<2.5){base=vR.x>0.?c1:c3;base=mix(base,c2,smoothstep(.010+fz,.010-fz,sz)*ou);base=mix(base,c2,smoothstep(hem+.012+fw2,hem+.012-fw2,y));}
@@ -283,7 +283,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uE-vP);float fold=0.;{float dv=dot(
    float edn=no3(vR*190.);float d=no3(q)*.62+no3(q*.33)*.38,dens=isB?.30:.24;float ed=isB?b:scalp(vR-vec3(0.,.0075*edn,0.));if(d<dens+uHl*uHl*.46+(1.-ed)*.6+(isB?0.:(1.-fd)*.34))discard;
    base=uX[1].rgb*(.42+.75*uHl)*(.72+.6*no3(q*.5));ao=mix(.45,1.,uHl)*mix(.6,1.,vC.z);}
   else if(uSh>3.5){if(y>.284)discard;float z=vR.z,sy=y-z,lx=mix(.110,.104,smoothstep(.08,.30,y))+.013*smoothstep(.0,.09,z)*(1.-smoothstep(.06,.12,y)),lm=dot(uX[10].rgb,vec3(.33));base=uX[10].rgb;float lc=smoothstep(-.014,.004,z)*smoothstep(.0175,.0150,abs(ax-lx))*smoothstep(.100,.088,z)*step(.03,y);base=mix(base,base*.60+.03,lc);base=mix(base,lm>.4?vec3(.24):vec3(.86),lc*smoothstep(.20,.30,abs(fract(sy*44.)-.5)));base=mix(base,uX[4].rgb,smoothstep(.262,.266,y));base=mix(base,uX[4].rgb,smoothstep(-.050,-.054,z)*smoothstep(.02,.03,y)*(1.-smoothstep(.13,.14,y)));base=mix(base,lm>.4?vec3(.30,.31,.33):vec3(.80),smoothstep(.0155,.0125,y));ao=mix(1.,vC.z,.4);}
-  else{if(uX[7].w<.5)discard;float sl=uX[7].w<1.5?.335:.30;if(y>1.44&&length(vec2(ax/.098,(vR.z+.012)/.088))<1.)discard;if(y<.98||y>1.56||ax>sl)discard;base=uX[7].rgb;float fw3=fwidth(y);if(ax<.18)base=mix(base,uX[4].rgb,smoothstep(.0+fw3,-fw3,abs(y-(1.33+ax*.35))-.010)*step(.5,uX[8].w));ao=vC.z;base*=1.+vC.y*.12;}
+  else{float fw3=fwidth(y);if(uX[7].w<.5)discard;float sl=uX[7].w<1.5?.335:.30;if(y>1.44&&length(vec2(ax/.098,(vR.z+.012)/.088))<1.)discard;if(y<.98||y>1.56||ax>sl)discard;base=uX[7].rgb;if(ax<.18)base=mix(base,uX[4].rgb,smoothstep(.0+fw3,-fw3,abs(y-(1.33+ax*.35))-.010)*step(.5,uX[8].w));ao=vC.z;base*=1.+vC.y*.12;}
  }
  else if(uK>1.5){base=uB;ao=vC.x;}
  else if(uK>.5){act=clamp(vC.x,0.,1.);cav=vC.y;ao=vC.z;base=lk?skinc(vR,wet):uB;float gr=uX[9].w,clw=0.;if(lk&&gr>1.5){vec3 aq=vec3(abs(vR.x)-.178,vR.y-1.448,vR.z+.012);float sa=dot(aq.xy,vec2(.70711,-.70711)),ab=smoothstep(.0135,.0120,abs(sa-.158))*step(.22,abs(vR.x))*step(1.1,vR.y),ak=smoothstep(.090,.093,vR.y)*smoothstep(.172,.169,vR.y)*step(abs(vR.x),.2);clw=max(ab,ak);base=mix(base,ak>.5?uX[3].rgb*.9+.02:uX[4].rgb,clw);base=mix(base,uX[11].rgb,ab*smoothstep(.0035,.0025,abs(sa-.158)));base*=1.-.10*clw*step(.5,fract((ak>.5?vR.y*170.:sa*260.)));cav*=1.-clw;}
@@ -314,7 +314,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uE-vP);float fold=0.;{float dv=dot(
   else if(ha){c2+=vec3(.72,.85,1.)*b3*(.03+.16*ed)+vec3(1.,.95,.88)*pow(nh,16.)*.07*k1;}
   else{float lt=bo?.7:1.;c2+=(vec3(1.,.97,.93)*(pow(nh,24.)*.16+pow(nh,90.)*.26)*k1+vec3(.72,.87,1.)*pow(n3,22.)*.18)*lt;}
   col=mix(col,c2,uN);}
- col=1.-exp(-col*1.74);col=pow(clamp(col*1.115,0.,1.),vec3(.96));o=vec4(col*uF,uF);if(hid)discard;}`;
+ col=1.-exp(-col*1.74);col=pow(clamp(col*1.115,0.,1.),vec3(.96));o=vec4(col*uF,uF);if(hid||cutc)discard;}`;
 var VB0=`#version 300 es
 precision highp float;precision highp int;
 layout(location=0)in vec3 aP;layout(location=1)in vec4 aN;layout(location=2)in uvec4 aI;layout(location=3)in uvec4 aJ;layout(location=4)in vec4 aW;layout(location=5)in vec4 aX;layout(location=6)in uvec4 aL;layout(location=7)in vec4 aM;layout(location=8)in float aF;layout(location=9)in vec2 aO;
